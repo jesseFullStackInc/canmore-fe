@@ -1,0 +1,5 @@
+
+
+> iso@7.6.2 type:check /Users/jesse/canmore-acquisitions/isomorphic/apps/isomorphic
+> tsc --noEmit
+

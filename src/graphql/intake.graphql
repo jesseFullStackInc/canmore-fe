@@ -1,0 +1,131 @@
+# -------------------------------
+# Fragments (Reusable parts)
+# -------------------------------
+fragment IntakeFields on Intake {
+  _id
+  currentStep
+  personalCompleted
+  businessCompleted
+  ownershipCompleted
+  witnessCompleted
+  debtCompleted
+  craCompleted
+  legalName
+  address
+  phone
+  sin
+  email
+  businessName
+  businessAddress
+  businessPhone
+  businessEmail
+  businessNumber
+  gstNumber
+  dateOfIncorporation
+  dateOfSale
+  witnessName
+  witnessAddress
+  witnessPhone
+  witnessEmail
+  documents {
+    name
+    url
+  }
+  nonTaxDebts {
+    creditorName
+    creditorAddress
+    contacts {
+      email
+      name 
+      phone
+    }
+    amountOwed
+    description
+    documents {
+      name
+      url
+    }
+  }
+  taxDebts {
+    type
+    accountNumber
+    amountOwed
+     documents {
+      name
+      url
+    }
+    
+  }
+  shareholders {
+    firstName
+    lastName
+    shares
+    documents {
+      name
+      url
+    }
+  }
+  directors {
+    firstName
+    lastName
+  }
+  craContacts {
+    name
+    email
+    phone
+  }
+}
+
+# -------------------------------
+# Queries
+# -------------------------------
+query GetMyIntake {
+  getMyIntake {
+    ...IntakeFields
+  }
+}
+
+# -------------------------------
+# Mutations for partial updates
+# -------------------------------
+mutation UpdatePersonalInfo($input: PersonalInfoInput!) {
+  updatePersonalInfo(input: $input) {
+    ...IntakeFields
+  }
+}
+
+mutation UpdateBusinessInfo($input: BusinessInfoInput!) {
+  updateBusinessInfo(input: $input) {
+    ...IntakeFields
+  }
+}
+
+mutation UpdateOwnershipInfo($input: OwnershipInfoInput!) {
+  updateOwnershipInfo(input: $input) {
+    ...IntakeFields
+  }
+}
+
+mutation UpdateWitnessInfo($input: WitnessInfoInput!) {
+  updateWitnessInfo(input: $input) {
+    ...IntakeFields
+  }
+}
+
+mutation UpdateDebtInfo($input: DebtInfoInput!) {
+  updateDebtInfo(input: $input) {
+    ...IntakeFields
+  }
+}
+
+mutation UpdateCRAInfo($input: CRAInfoInput!) {
+  updateCRAInfo(input: $input) {
+    ...IntakeFields
+  }
+}
+
+mutation UploadDocument($input: DocumentInput!) {
+  uploadDocument(input: $input) {
+    ...IntakeFields
+  }
+}

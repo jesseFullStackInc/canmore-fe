@@ -1,0 +1,22 @@
+
+
+> iso@7.6.2 lint /Users/jesse/canmore-acquisitions/isomorphic/apps/isomorphic
+> next lint
+
+
+[36m./src/app/shared/multi-step/business-details/step-2.tsx[39m
+[33m102[39m:[33m4[39m  [33m[1mWarning[22m[39m: React Hook useEffect has missing dependencies: 'fields.length' and 'shareholderDocs'. Either include them or remove the dependency array.  [90m[1mreact-hooks/exhaustive-deps[22m[39m
+
+[36m./src/app/shared/multi-step/non-tax-debt-schedule-intake/step-1.tsx[39m
+[33m292[39m:[33m6[39m  [33m[1mWarning[22m[39m: React Hook useEffect has a missing dependency: 'setValue'. Either include it or remove the dependency array.  [90m[1mreact-hooks/exhaustive-deps[22m[39m
+
+[36m./src/app/shared/podcast/dashboard/music-player/audio-visualizer.tsx[39m
+[33m166[39m:[33m6[39m  [33m[1mWarning[22m[39m: React Hook useEffect has a missing dependency: 'audioElement'. Either include it or remove the dependency array.  [90m[1mreact-hooks/exhaustive-deps[22m[39m
+
+[36m./src/layouts/hydrogen/menu-items.tsx[39m
+[33m5[39m:[33m1[39m  [33m[1mWarning[22m[39m: 'react-icons/pi' import is duplicated.  [90m[1mno-duplicate-imports[22m[39m
+
+[36m./src/middleware.ts[39m
+[33m3[39m:[33m1[39m  [33m[1mWarning[22m[39m: 'next/server' import is duplicated.  [90m[1mno-duplicate-imports[22m[39m
+
+[36minfo[39m  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules

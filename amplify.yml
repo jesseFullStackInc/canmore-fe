@@ -1,0 +1,25 @@
+version: 1
+frontend:
+  runtime:
+    nodejs: 18
+  phases:
+    preBuild:
+      commands:
+        - export NODE_OPTIONS="--max-old-space-size=4096"
+        - corepack enable
+        - corepack prepare pnpm@latest --activate
+        - pnpm --version
+        - pnpm install
+    build:
+      commands:
+        - cd apps/isomorphic
+        - pnpm run build
+  artifacts:
+    # SSR output
+    baseDirectory: apps/isomorphic/.next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - apps/isomorphic/node_modules/**/*
+

@@ -1,0 +1,231 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  _id: ID!
+  name: String!
+  email: String!
+}
+
+type UserModel {
+  _id: ID!
+  name: String!
+  email: String!
+  role: String!
+  permissions: [String!]!
+}
+
+type UserDto {
+  accessToken: String!
+  user: UserModel!
+}
+
+type IntakeDocument {
+  name: DocumentName!
+  url: String!
+}
+
+"""Names of valid document types"""
+enum DocumentName {
+  ARTICLES_OF_INCORPORATION
+  MINUTE_BOOK
+  VALID_LICENSE
+  VALID_PASSPORT_SHAREHOLDER
+}
+
+type NonTaxDebt {
+  creditorName: String!
+  creditorAddress: String!
+  contact1: String!
+  contact2: String
+  amountOwed: Float!
+  description: String!
+  documents: [IntakeDocument!]!
+}
+
+type TaxDebt {
+  type: String!
+  accountNumber: String
+  amountOwed: Float
+  documents: [IntakeDocument!]!
+}
+
+type Shareholder {
+  firstName: String!
+  lastName: String!
+  shares: Float!
+  documents: [IntakeDocument!]!
+}
+
+type Director {
+  firstName: String!
+  lastName: String!
+}
+
+type CRAContact {
+  name: String!
+  email: String!
+  phone: String
+}
+
+type Intake {
+  _id: ID!
+  user: ID!
+  currentStep: IntakeStep!
+  personalCompleted: Boolean!
+  businessCompleted: Boolean!
+  ownershipCompleted: Boolean!
+  witnessCompleted: Boolean!
+  debtCompleted: Boolean!
+  craCompleted: Boolean!
+  legalName: String
+  address: String
+  phone: String
+  sin: String
+  email: String
+  businessName: String
+  businessAddress: String
+  businessPhone: String
+  businessEmail: String
+  businessNumber: String
+  gstNumber: String
+  shareholders: [Shareholder!]!
+  directors: [Director!]!
+  dateOfIncorporation: DateTime
+  dateOfSale: DateTime
+  witnessName: String
+  witnessAddress: String
+  witnessPhone: String
+  witnessEmail: String
+  documents: [IntakeDocument!]!
+  nonTaxDebts: [NonTaxDebt!]!
+  taxDebts: [TaxDebt!]!
+  craContacts: [CRAContact!]!
+}
+
+"""Current step of the intake process"""
+enum IntakeStep {
+  PERSONAL
+  BUSINESS
+  OWNERSHIP
+  WITNESS
+  DEBT
+  CRA
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Query {
+  testProtected: String!
+  users: [User!]!
+  getMyIntake: Intake
+}
+
+type Mutation {
+  register(name: String!, email: String!, password: String!): User!
+  login(email: String!, password: String!): UserDto!
+  updatePersonalInfo(input: PersonalInfoInput!): Intake!
+  updateBusinessInfo(documents: [ShareholderDocumentUploadInput!], input: BusinessInfoInput!): Intake!
+  updateOwnershipInfo(input: OwnershipInfoInput!): Intake!
+  updateWitnessInfo(input: WitnessInfoInput!): Intake!
+  updateDebtInfo(input: DebtInfoInput!): Intake!
+  updateCRAInfo(input: CRAInfoInput!): Intake!
+  uploadDocument(input: DocumentInput!): Intake!
+}
+
+input PersonalInfoInput {
+  legalName: String!
+  address: String!
+  phone: String!
+  sin: String!
+  email: String!
+}
+
+input ShareholderDocumentUploadInput {
+  shareholderIndex: Int!
+  documentName: DocumentName!
+  file: Upload!
+}
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+input BusinessInfoInput {
+  businessName: String!
+  businessAddress: String!
+  businessPhone: String!
+  businessEmail: String!
+  businessNumber: String
+  gstNumber: String
+  shareholders: [ShareholderInput!]
+  directors: [DirectorInput!]
+  dateOfIncorporation: DateTime
+  dateOfSale: DateTime
+}
+
+input ShareholderInput {
+  firstName: String!
+  lastName: String!
+  shares: Int!
+  documents: [DocumentInput!] = []
+}
+
+input DocumentInput {
+  name: DocumentName!
+  url: String!
+}
+
+input DirectorInput {
+  firstName: String!
+  lastName: String!
+}
+
+input OwnershipInfoInput {
+  shareholders: [ShareholderInput!]!
+  directors: [DirectorInput!]!
+  dateOfIncorporation: DateTime
+  dateOfSale: DateTime
+}
+
+input WitnessInfoInput {
+  witnessName: String!
+  witnessAddress: String!
+  witnessPhone: String!
+  witnessEmail: String!
+}
+
+input DebtInfoInput {
+  nonTaxDebts: [NonTaxDebtInput!]
+  taxDebts: [TaxDebtInput!]
+}
+
+input NonTaxDebtInput {
+  creditorName: String!
+  creditorAddress: String!
+  contact1: String!
+  contact2: String
+  amountOwed: Float!
+  description: String!
+  documentUrl: String
+}
+
+input TaxDebtInput {
+  type: String!
+  accountNumber: String
+  amountOwed: Float
+  documentUrl: String
+}
+
+input CRAInfoInput {
+  craContacts: [CRAContactInput!]!
+}
+
+input CRAContactInput {
+  name: String!
+  email: String!
+  phone: String
+}

@@ -1,0 +1,9 @@
+overwrite: true
+schema: "../../../canmore-api/src/schema.gql"
+documents: "src/**/*.graphql"
+generates:
+  src/graphql/generated.tsx:
+    plugins:
+      - "typescript"
+      - "typescript-operations"
+      - "typescript-react-apollo"

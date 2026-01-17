@@ -1,0 +1,33 @@
+
+
+> iso@7.6.2 start /Users/jesse/canmore-acquisitions/isomorphic/apps/isomorphic
+> next start
+
+   [1m[38;2;173;127;168m▲ Next.js 15.2.4[39m[22m
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.100.3:3000
+
+ [32m[1m✓[22m[39m Starting...
+ [32m[1m✓[22m[39m Ready in 273ms
+SESSION:  {
+  user: {
+    id: [32m'68c32a61fff27913dad67d58'[39m,
+    name: [32m'Jesse'[39m,
+    email: [32m'helloworld@gmail.com'[39m,
+    role: [32m'admin'[39m,
+    permissions: [],
+    accessToken: [32m'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGMzMmE2MWZmZjI3OTEzZGFkNjdkNTgiLCJlbWFpbCI6ImhlbGxvd29ybGRAZ21haWwuY29tIiwicm9sZSI6ImFkbWluIiwicGVybWlzc2lvbnMiOltdLCJpYXQiOjE3NTgyODgwNzUsImV4cCI6MTc4OTM5MjA3NX0.K_O2K99rF77-VL_n4kKLih0bStWtSZhcGUlt18Gbenw'[39m
+  },
+  maxAge: [33m2591606[39m
+}
+SESSION:  {
+  user: {
+    id: [32m'68c32a61fff27913dad67d58'[39m,
+    name: [32m'Jesse'[39m,
+    email: [32m'helloworld@gmail.com'[39m,
+    role: [32m'admin'[39m,
+    permissions: [],
+    accessToken: [32m'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGMzMmE2MWZmZjI3OTEzZGFkNjdkNTgiLCJlbWFpbCI6ImhlbGxvd29ybGRAZ21haWwuY29tIiwicm9sZSI6ImFkbWluIiwicGVybWlzc2lvbnMiOltdLCJpYXQiOjE3NTgyODgwNzUsImV4cCI6MTc4OTM5MjA3NX0.K_O2K99rF77-VL_n4kKLih0bStWtSZhcGUlt18Gbenw'[39m
+  },
+  maxAge: [33m2591534[39m
+}
